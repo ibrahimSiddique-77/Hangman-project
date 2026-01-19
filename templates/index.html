@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MIM Labs | Hangman</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body> 
+    <div class="main-container">
+        <div class="panel-left">
+            <a href="{{ url_for('home') }}" class="home-icon-link">
+                <i class="fas fa-chevron-left"></i> EXIT TO MENU
+            </a>
+            <div class="hangman-box">
+                <div class="hangman-box">
+    <svg width="220" height="250" viewBox="0 0 200 250">
+        <defs>
+            <linearGradient id="neonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#38bdf8;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#818cf8;stop-opacity:1" />
+            </linearGradient>
+        </defs>
+        
+        <line x1="20" y1="230" x2="180" y2="230" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+        <line x1="40" y1="230" x2="40" y2="20" stroke="#334155" stroke-width="6" />
+        <line x1="40" y1="20" x2="140" y2="20" stroke="#334155" stroke-width="6" />
+        <line x1="140" y1="20" x2="140" y2="50" stroke="#334155" stroke-width="4" />
+
+        {% if 'head' in parts_to_show %}
+            <circle cx="140" cy="74" r="20" stroke="url(#neonGradient)" stroke-width="4" fill="none" />
+        {% endif %}
+        
+        {% if 'body' in parts_to_show %}
+            <line x1="140" y1="94" x2="140" y2="150" stroke="url(#neonGradient)" stroke-width="4" />
+        {% endif %}
+        
+        {% if 'left-arm' in parts_to_show %}
+            <line x1="140" y1="110" x2="110" y2="140" stroke="url(#neonGradient)" stroke-width="4" stroke-linecap="round" />
+        {% endif %}
+        
+        {% if 'right-arm' in parts_to_show %}
+            <line x1="140" y1="110" x2="170" y2="140" stroke="url(#neonGradient)" stroke-width="4" stroke-linecap="round" />
+        {% endif %}
+        
+        {% if 'left-leg' in parts_to_show %}
+            <line x1="140" y1="150" x2="115" y2="190" stroke="url(#neonGradient)" stroke-width="4" stroke-linecap="round" />
+        {% endif %}
+        
+        {% if 'right-leg' in parts_to_show %}
+            <line x1="140" y1="150" x2="165" y2="190" stroke="url(#neonGradient)" stroke-width="4" stroke-linecap="round" />
+        {% endif %}
+    </svg>
+</div>
+            </div>
+            <h1 class="logo-text">MIM <span style="color: #38bdf8;">LABS</span></h1>
+        </div>
+
+        <div class="panel-right">
+          <div class="word-wrapper">
+    {% for letter in display_word.split() %}
+        <span class="letter-slot">{{ letter }}</span>
+    {% endfor %}
+</div>
+<div class="info-bar" style="display: flex; justify-content: space-around; margin: 20px 0; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px;">
+    <div class="info-item">
+        <span style="display: block; font-size: 0.8rem; color: #94a3b8; letter-spacing: 1px;">CATEGORY</span>
+        <strong style="color: #38bdf8; font-size: 1.2rem;">{{ category }}</strong>
+    </div>
+
+    {% if hint %}
+    <div class="info-item">
+        <span style="display: block; font-size: 0.8rem; color: #94a3b8; letter-spacing: 1px;">HINT</span>
+        <strong style="color: #facc15; font-size: 1.1rem;">{{ hint }}</strong>
+    </div>
+    {% endif %}
+
+    <div class="info-item">
+        <span style="display: block; font-size: 0.8rem; color: #94a3b8; letter-spacing: 1px;">TRIES LEFT</span>
+        <strong style="color: #ef4444; font-size: 1.2rem;">{{ attempts_left }}</strong>
+    </div>
+</div>
+            <form method="POST" action="{{ url_for('game') }}">
+                <div class="keyboard-container">
+                    {% set rows = [['Q','W','E','R','T','Y','U','I','O','P'], ['A','S','D','F','G','H','J','K','L'], ['Z','X','C','V','B','N','M']] %}
+                    {% for row in rows %}
+                        <div class="keyboard-row">
+                            {% for letter in row %}
+                                <button type="submit" name="guess" value="{{ letter }}" 
+                                        class="btn {% if letter in guessed_letters %}{% if letter in session.get('word', '') %}btn-correct{% else %}btn-wrong{% endif %}{% endif %}"
+                                        {% if letter in guessed_letters or game_over %}disabled{% endif %}>
+                                    {{ letter }}
+                                </button>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </form>
+
+            <div class="footer" style="margin-top: 30px; text-align: center;">
+                <p class="status-msg" style="margin-bottom: 20px; font-weight: bold;">{{ message }}</p>
+                <a href="{{ url_for('game', reset=True) }}" class="reset-link">
+                    <i class="fas fa-redo"></i> NEW SEQUENCE
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

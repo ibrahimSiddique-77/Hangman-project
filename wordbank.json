@@ -1,0 +1,52 @@
+
+{
+    "ANIMALS": [
+        "ELEPHANT",
+        "GIRAFFE",
+        "KANGAROO",
+        "DOLPHIN",
+        "CHEETAH",
+        "LION",
+        "TIGER",
+        "PANDA",
+        "HORSE",
+        "ZEBRA",
+        "MONKEY",
+        "BEAR",
+        "WOLF",
+        "FOX",
+        "RABBIT"
+    ],
+    "COUNTRIES": [
+        "CANADA",
+        "BRAZIL",
+        "JAPAN",
+        "GERMANY",
+        "AUSTRALIA",
+        "PAKISTAN",
+        "INDIA",
+        "CHINA",
+        "FRANCE",
+        "ITALY",
+        "SPAIN",
+        "NORWAY",
+        "SWEDEN",
+        "EGYPT",
+        "TURKEY"
+    ],
+    "FRUITS": [
+        "APPLE",
+        "BANANA",
+        "ORANGE",
+        "GRAPE",
+        "MANGO"
+    ],
+
+    "VEGETABLES": [
+        "CARROT",
+        "BROCCOLI",
+        "SPINACH",
+        "POTATO",
+        "TOMATO"
+    ]
+}

@@ -1,0 +1,118 @@
+/* --- UNIVERSAL STYLES --- */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #0f172a;
+    color: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.main-container {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 24px;
+    display: flex;
+    gap: 50px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+}
+
+/* --- BRANDING & BUTTONS --- */
+.logo-text { font-weight: 800; font-size: 2rem; margin-top: 20px; }
+
+/* Home / Back Button */
+.home-icon-link {
+    text-decoration: none;
+    color: #94a3b8;
+    font-weight: 600;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.home-icon-link:hover { color: #38bdf8; }
+
+/* Start Game Button (Home Page) */
+.start-button {
+    display: inline-block;
+    padding: 16px 50px;
+    background: linear-gradient(135deg, #06b6d4, #3b82f6);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 20px rgba(6, 182, 212, 0.3);
+    transition: 0.3s ease;
+}
+.start-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(6, 182, 212, 0.5);
+}
+
+/* Reset / New Sequence Button */
+.reset-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: rgba(56, 189, 248, 0.1);
+    color: #38bdf8;
+    border: 2px solid #38bdf8;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+.reset-link:hover {
+    background: #38bdf8;
+    color: #0f172a;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+}
+
+/* --- QWERTY KEYBOARD --- */
+.keyboard-container { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 25px; }
+.keyboard-row { display: flex; gap: 6px; }
+.btn {
+    background: #334155;
+    color: white;
+    border: none;
+    min-width: 42px;
+    height: 48px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn:hover:not(:disabled) { background: #38bdf8; color: #0f172a; }
+.btn-correct { background: #22c55e !important; }
+.btn-wrong { background: #ef4444 !important; opacity: 0.6; }
+
+/* Word Slots */
+.letter-slot { font-size: 2.5rem; color: #38bdf8; border-bottom: 3px solid #334155; margin: 0 5px; }
+/* Word Wrapper ko center karne ke liye */
+.word-wrapper {
+    display: flex;
+    justify-content: center; /* Horizontally center */
+    align-items: center;    /* Vertically center */
+    flex-wrap: wrap;       /* Agar word lamba ho to next line pe aa jaye */
+    gap: 10px;             /* Slots ke beech ka gap */
+    margin-bottom: 40px;   /* Keyboard se thoda door rakhne ke liye */
+    width: 100%;           /* Poori width use kare */
+}
+
+/* Letter Slots ki mazeed behtari */
+.letter-slot {
+    font-size: 2.5rem;
+    color: #38bdf8;
+    border-bottom: 4px solid #334155; /* Thoda mota border professional lagta hai */
+    min-width: 40px;       /* Empty slots bhi barabar dikhen */
+    text-align: center;
+    font-weight: 800;
+    padding-bottom: 5px;
+    text-transform: uppercase;
+}
